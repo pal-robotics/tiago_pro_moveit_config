@@ -12,20 +12,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from dataclasses import dataclass
 import os
 from pathlib import Path
+
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
+from launch_pal.arg_utils import LaunchArgumentsBase
 from launch_pal.arg_utils import read_launch_argument
+from launch_pal.robot_arguments import CommonArgs
 from launch_ros.actions import Node
 
 from moveit_configs_utils import MoveItConfigsBuilder
 from tiago_pro_description.launch_arguments import TiagoProArgs
-from launch_pal.arg_utils import LaunchArgumentsBase
 from tiago_pro_description.tiago_pro_launch_utils import get_tiago_pro_hw_suffix
-from dataclasses import dataclass
-from launch_pal.robot_arguments import CommonArgs
 
 
 @dataclass(frozen=True)
@@ -65,9 +66,9 @@ def start_rviz(context, *args, **kwargs):
 
     srdf_file_path = Path(
         os.path.join(
-            get_package_share_directory("tiago_pro_moveit_config"),
-            "config", "srdf",
-            "tiago_pro.srdf.xacro",
+            get_package_share_directory('tiago_pro_moveit_config'),
+            'config', 'srdf',
+            'tiago_pro.srdf.xacro',
         )
     )
 
@@ -78,7 +79,7 @@ def start_rviz(context, *args, **kwargs):
         'end_effector_left': read_launch_argument('end_effector_left', context),
         'ft_sensor_right': read_launch_argument('ft_sensor_right', context),
         'ft_sensor_left': read_launch_argument('ft_sensor_left', context),
-        "base_type": read_launch_argument("base_type", context),
+        'base_type': read_launch_argument('base_type', context),
         'wrist_model_right': read_launch_argument('wrist_model_right', context),
         'wrist_model_left': read_launch_argument('wrist_model_left', context),
     }

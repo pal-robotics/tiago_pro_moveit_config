@@ -14,28 +14,29 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from geometry_msgs.msg import PoseStamped
+from moveit_msgs.msg import CollisionObject, PlanningScene
+from moveit_msgs.srv import GetPlanningScene
 import rclpy
 from rclpy.node import Node
-from moveit_msgs.srv import GetPlanningScene
-from moveit_msgs.msg import PlanningScene, CollisionObject
 from shape_msgs.msg import SolidPrimitive
-from geometry_msgs.msg import PoseStamped
 
 
 class AddGroundPlaneNode(Node):
+
     def __init__(self):
-        super().__init__("add_ground_scene_node")
-        self.cli = self.create_client(GetPlanningScene, "/get_planning_scene")
+        super().__init__('add_ground_scene_node')
+        self.cli = self.create_client(GetPlanningScene, '/get_planning_scene')
         self.scene_publisher = self.create_publisher(
-            PlanningScene, "/planning_scene", 10
+            PlanningScene, '/planning_scene', 10
         )
 
         self.get_logger().info("Waiting for MoveIt's /get_planning_scene service...")
 
         while not self.cli.wait_for_service(timeout_sec=1.0):
-            self.get_logger().warn("MoveIt service not available yet, retrying...")
+            self.get_logger().warn('MoveIt service not available yet, retrying...')
 
-        self.get_logger().info("MoveIt is ready!")
+        self.get_logger().info('MoveIt is ready!')
 
     def get_planning_scene(self):
         req = GetPlanningScene.Request()
@@ -45,10 +46,10 @@ class AddGroundPlaneNode(Node):
 
         if future.result() is not None:
             planning_scene = future.result().scene
-            self.get_logger().info("Retrieved existing planning scene.")
+            self.get_logger().info('Retrieved existing planning scene.')
         else:
             self.get_logger().warn(
-                "Failed to retrieve planning scene. Proceeding with an empty scene."
+                'Failed to retrieve planning scene. Proceeding with an empty scene.'
             )
             planning_scene = PlanningScene()
 
@@ -56,8 +57,8 @@ class AddGroundPlaneNode(Node):
 
     def add_ground_plane(self):
         ground_object = CollisionObject()
-        ground_object.header.frame_id = "base_footprint"
-        ground_object.id = "ground"
+        ground_object.header.frame_id = 'base_footprint'
+        ground_object.id = 'ground'
 
         # Define ground as a box
         ground_primitive = SolidPrimitive()
@@ -66,7 +67,7 @@ class AddGroundPlaneNode(Node):
 
         # Define the pose (slightly below base link to avoid floating point issues)
         ground_pose = PoseStamped()
-        ground_pose.header.frame_id = "base_footprint"
+        ground_pose.header.frame_id = 'base_footprint'
         ground_pose.pose.position.z = -0.01
 
         ground_object.primitives.append(ground_primitive)
@@ -79,7 +80,7 @@ class AddGroundPlaneNode(Node):
 
         self.scene_publisher.publish(planning_scene)
 
-        self.get_logger().info("Updated planning scene with ground plane.")
+        self.get_logger().info('Updated planning scene with ground plane.')
 
 
 def main():
@@ -90,5 +91,5 @@ def main():
     rclpy.try_shutdown()
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

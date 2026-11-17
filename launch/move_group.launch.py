@@ -12,22 +12,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from dataclasses import dataclass
 import os
 from pathlib import Path
 
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
+from launch_pal.arg_utils import LaunchArgumentsBase
 from launch_pal.arg_utils import read_launch_argument
+from launch_pal.robot_arguments import CommonArgs
 from launch_ros.actions import Node
 
 from moveit_configs_utils import MoveItConfigsBuilder
-from launch_pal.arg_utils import LaunchArgumentsBase
-from launch_pal.robot_arguments import CommonArgs
 from tiago_pro_description.launch_arguments import TiagoProArgs
 from tiago_pro_description.tiago_pro_launch_utils import get_tiago_pro_hw_suffix
-from dataclasses import dataclass
-from ament_index_python.packages import get_package_share_directory
 
 
 @dataclass(frozen=True)
@@ -77,9 +77,9 @@ def start_move_group(context, *args, **kwargs):
 
     srdf_file_path = Path(
         os.path.join(
-            get_package_share_directory("tiago_pro_moveit_config"),
-            "config", "srdf",
-            "tiago_pro.srdf.xacro",
+            get_package_share_directory('tiago_pro_moveit_config'),
+            'config', 'srdf',
+            'tiago_pro.srdf.xacro',
         )
     )
 
@@ -90,7 +90,7 @@ def start_move_group(context, *args, **kwargs):
         'end_effector_left': read_launch_argument('end_effector_left', context),
         'ft_sensor_right': read_launch_argument('ft_sensor_right', context),
         'ft_sensor_left': read_launch_argument('ft_sensor_left', context),
-        "base_type": read_launch_argument("base_type", context),
+        'base_type': read_launch_argument('base_type', context),
         'has_teleop_arms': read_launch_argument('has_teleop_arms', context),
         'ft_sensor_teleop_left': read_launch_argument('ft_sensor_teleop_left', context),
         'ft_sensor_teleop_right': read_launch_argument('ft_sensor_teleop_right', context),
@@ -121,7 +121,7 @@ def start_move_group(context, *args, **kwargs):
         .pilz_cartesian_limits(file_path=os.path.join('config', 'pilz_cartesian_limits.yaml'))
     )
 
-    if use_sensor_manager == "True":
+    if use_sensor_manager == 'True':
         # moveit_sensors path
         moveit_sensors_path = 'config/sensors_3d.yaml'
         moveit_config.sensors_3d(moveit_sensors_path)
@@ -132,7 +132,7 @@ def start_move_group(context, *args, **kwargs):
         'use_sim_time': LaunchConfiguration('use_sim_time'),
         'publish_robot_description_semantic': True,
         'robot_description_timeout': 60.0,
-        'capabilities': "move_group/ExecuteTaskSolutionCapability"
+        'capabilities': 'move_group/ExecuteTaskSolutionCapability'
     }
 
     move_group_params = [
