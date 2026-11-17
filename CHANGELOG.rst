@@ -2,8 +2,8 @@
 Changelog for package tiago_pro_moveit_config
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.5.3 (2026-11-17)
+------------------
 * Add missing dependencies (excluding rviz)
 * Fix YAML format for stricter yaml parsers
 * Automatic flake8
