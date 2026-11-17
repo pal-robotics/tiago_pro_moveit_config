@@ -2,6 +2,14 @@
 Changelog for package tiago_pro_moveit_config
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add missing dependencies (excluding rviz)
+* Fix YAML format for stricter yaml parsers
+* Automatic flake8
+* Bump cmake_minimum_required to 3.10
+* Contributors: Andrew Hoelscher
+
 1.5.2 (2026-08-25)
 ------------------
 * Fix default value for end effector
