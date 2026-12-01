@@ -49,15 +49,17 @@
     <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
     <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
     <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
-    <xacro:macro name="arm_groups" params="side">
+    <xacro:macro name="arm_groups" params="side short_wrist">
         <group name="arm_${side}">
             <joint name="arm_${side}_1_joint" />
             <joint name="arm_${side}_2_joint" />
             <joint name="arm_${side}_3_joint" />
             <joint name="arm_${side}_4_joint" />
             <joint name="arm_${side}_5_joint" />
-            <joint name="arm_${side}_6_joint" />
-            <joint name="arm_${side}_7_joint" />
+            <xacro:unless value="${short_wrist}">
+                <joint name="arm_${side}_6_joint" />
+                <joint name="arm_${side}_7_joint" />
+            </xacro:unless>
             <joint name="arm_${side}_tool_joint" />
         </group>
         <group name="arm_${side}_torso">
@@ -70,17 +72,19 @@
             <joint name="arm_teleop_${side}_3_joint" />
             <joint name="arm_teleop_${side}_4_joint" />
             <joint name="arm_teleop_${side}_5_joint" />
-            <joint name="arm_teleop_${side}_6_joint" />
-            <joint name="arm_teleop_${side}_7_joint" />
+            <xacro:unless value="${short_wrist}">
+                <joint name="arm_teleop_${side}_6_joint" />
+                <joint name="arm_teleop_${side}_7_joint" />
+            </xacro:unless>
             <!-- <joint name="arm_teleop_${side}_tool_joint" /> -->
         </group>
     </xacro:macro>
 
     <xacro:if value="${has_arm_left}">
-        <xacro:arm_groups side="left"/>
+        <xacro:arm_groups side="left" short_wrist="${has_short_wrist_left}"/>
     </xacro:if>
     <xacro:if value="${has_arm_right}">
-        <xacro:arm_groups side="right"/>
+        <xacro:arm_groups side="right" short_wrist="${has_short_wrist_right}"/>
     </xacro:if>
     <xacro:if value="${has_arm_left and has_arm_right}">
         <group name="both_arms_torso">
