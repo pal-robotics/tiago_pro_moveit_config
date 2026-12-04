@@ -143,6 +143,7 @@
     <disable_collisions link1="arm_right_7_link" link2="head_screen_link" reason="Never"/>
     <disable_collisions link1="arm_right_7_link" link2="torso_head_link" reason="Never"/>
     <disable_collisions link1="arm_right_7_link" link2="virtual_base_laser_link" reason="Never"/>
+    <disable_collisions link1="arm_right_6_link" link2="gripper_right_camera_link" reason="Never"/>
     <disable_collisions link1="arm_right_7_link" link2="gripper_right_camera_link" reason="Never"/>
     <disable_collisions link1="arm_right_tool_link" link2="gripper_right_camera_link" reason="Never"/>
     <disable_collisions link1="arm_right_tool_link" link2="base_footprint" reason="Never"/>
