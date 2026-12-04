@@ -2,8 +2,8 @@
 Changelog for package tiago_pro_moveit_config
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.5.4 (2026-12-04)
+------------------
 * removed collision from wrist_camera and arm_6_link to allow proper planning
 * Contributors: francescodorazio
 
