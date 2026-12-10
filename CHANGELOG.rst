@@ -2,8 +2,8 @@
 Changelog for package tiago_pro_moveit_config
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.5.5 (2026-12-10)
+------------------
 * Fix joints not known to the URDF warn when using short wrist
 * Contributors: Noel Jimenez
 
